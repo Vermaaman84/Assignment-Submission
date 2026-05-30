@@ -1,0 +1,656 @@
+:root {
+  --page: #f3f3f3;
+  --panel: #ffffff;
+  --text: #20242d;
+  --input: #f9fafc;
+  --blue: #2282e8;
+  --blue-dark: #1d76da;
+  --orange: #f3b44b;
+  --header-h: clamp(50px, 7.3vh, 76px);
+  --page-x: clamp(16px, 6.25vw, 90px);
+  --page-y: clamp(8px, 1.55vh, 16px);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  width: 100vw;
+  height: 100vh;
+  margin: 0;
+  overflow: hidden;
+}
+
+body {
+  min-width: 320px;
+  background: var(--page);
+  color: var(--text);
+  font-family: Inter, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-size: clamp(10px, 0.98vw, 14px);
+  letter-spacing: 0;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+.topbar {
+  height: var(--header-h);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: clamp(12px, 1.67vw, 24px);
+  padding: 0 clamp(14px, 1.67vw, 24px) 0 clamp(12px, 1.11vw, 16px);
+  background: #f7f8fb;
+  border-bottom: 1px solid #dfe4ed;
+  box-shadow: 0 1px 3px rgba(27, 37, 58, 0.08);
+}
+
+.searchBox {
+  width: clamp(300px, 36.8vw, 530px);
+  height: clamp(36px, 5.56vh, 50px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 clamp(12px, 1.18vw, 17px);
+  color: #a1a6af;
+  font-size: clamp(11px, 1.04vw, 15px);
+  font-weight: 500;
+  background: #ffffff;
+  border: 2px solid #8db5e7;
+  border-radius: 5px;
+  box-shadow: 0 0 0 1px rgba(44, 124, 224, 0.08);
+}
+
+.searchBox svg {
+  width: clamp(14px, 1.25vw, 18px);
+  height: clamp(14px, 1.25vw, 18px);
+  color: #8f96a1;
+}
+
+.navActions {
+  display: flex;
+  align-items: center;
+  gap: clamp(8px, 0.83vw, 12px);
+}
+
+.navActions button {
+  height: clamp(26px, 3.67vh, 33px);
+  border: 0;
+  color: #ffffff;
+  font-size: clamp(9px, 0.83vw, 12px);
+  font-weight: 700;
+  border-radius: 3px;
+}
+
+.upgradeBtn {
+  width: clamp(74px, 6.32vw, 91px);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  background: var(--orange);
+}
+
+.campaignBtn {
+  width: clamp(116px, 10vw, 144px);
+  background: #1f6fea;
+}
+
+.profilePill {
+  width: clamp(56px, 4.8vw, 69px);
+  height: clamp(28px, 3.89vh, 35px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(5px, 0.56vw, 8px);
+  color: #161b22;
+  background: #ffffff;
+  border-radius: 18px;
+  box-shadow: 0 1px 6px rgba(42, 51, 69, 0.08);
+}
+
+.profilePill svg {
+  width: clamp(18px, 1.67vw, 24px);
+  height: clamp(18px, 1.67vw, 24px);
+}
+
+.pageShell {
+  width: 100vw;
+  height: calc(100vh - var(--header-h));
+  margin: 0;
+  padding: var(--page-y) var(--page-x) clamp(8px, 1.55vh, 16px);
+  overflow: hidden;
+}
+
+.backLink {
+  height: clamp(18px, 2.5vh, 23px);
+  display: inline-flex;
+  align-items: center;
+  gap: clamp(5px, 0.56vw, 8px);
+  margin: 0 0 clamp(5px, 1vh, 10px);
+  color: #9aa0a8;
+  text-decoration: none;
+  font-size: clamp(11px, 1.04vw, 15px);
+  font-weight: 700;
+}
+
+.checkoutGrid {
+  height: calc(100% - clamp(23px, 3.5vh, 33px));
+  display: grid;
+  grid-template-columns: minmax(0, 1.58fr) minmax(300px, 1fr);
+  gap: clamp(10px, 1.04vw, 15px);
+  align-items: stretch;
+}
+
+.detailsPanel,
+.summaryCard {
+  min-height: 0;
+  background: var(--panel);
+  border-radius: clamp(7px, 0.76vw, 11px);
+  box-shadow: 0 1px 8px rgba(37, 47, 67, 0.035);
+}
+
+.detailsPanel {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  padding: clamp(18px, 3vh, 27px) clamp(20px, 2.64vw, 38px) clamp(14px, 2.35vh, 22px);
+  overflow: hidden;
+}
+
+.detailsPanel h1,
+.summaryCard h2 {
+  margin: 0;
+  color: #222833;
+  font-size: clamp(19px, 2.01vw, 29px);
+  line-height: 1.16;
+  font-weight: 800;
+}
+
+.detailsPanel h2 {
+  margin: clamp(10px, 1.8vh, 18px) 0 clamp(10px, 2.05vh, 20px);
+  color: #4c4f55;
+  font-size: clamp(15px, 1.46vw, 21px);
+  line-height: 1.2;
+  font-weight: 800;
+}
+
+.fieldGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: clamp(12px, 1.67vw, 24px);
+  row-gap: clamp(8px, 1.7vh, 16px);
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(4px, 0.75vh, 7px);
+  min-width: 0;
+}
+
+.field > span {
+  color: #5e6269;
+  font-size: clamp(10px, 0.98vw, 14px);
+  font-weight: 800;
+}
+
+.input {
+  height: clamp(32px, 4.65vh, 44px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-width: 0;
+  padding: 0 clamp(10px, 1.18vw, 17px);
+  color: #c0c5cc;
+  font-size: clamp(10px, 0.98vw, 14px);
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  background: var(--input);
+  border: 1px solid #e4e8ee;
+  border-radius: 3px;
+  box-shadow: inset 0 1px 2px rgba(24, 33, 51, 0.02);
+}
+
+.input input,
+.input select {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+}
+
+.input input::placeholder {
+  color: #8c939d;
+}
+
+.selectInput svg {
+  flex: 0 0 auto;
+  width: clamp(13px, 1.18vw, 17px);
+  height: clamp(13px, 1.18vw, 17px);
+  color: #5db2f4;
+}
+
+.divider {
+  height: 1px;
+  margin: auto 0 clamp(10px, 1.85vh, 18px);
+  background: #eceff3;
+}
+
+.formActions {
+  display: flex;
+  justify-content: flex-end;
+  gap: clamp(9px, 1.11vw, 16px);
+}
+
+.formActions button {
+  height: clamp(32px, 4.65vh, 44px);
+  border-radius: 3px;
+  font-size: clamp(10px, 0.98vw, 14px);
+  font-weight: 800;
+}
+
+.cancelBtn {
+  width: clamp(86px, 8.06vw, 116px);
+  color: #333942;
+  background: #ffffff;
+  border: 1px solid #e1e5eb;
+}
+
+.saveBtn,
+.payBtn {
+  color: #ffffff;
+  background: var(--blue);
+  border: 1px solid var(--blue-dark);
+}
+
+.saveBtn {
+  width: clamp(118px, 11.32vw, 163px);
+}
+
+.summaryColumn {
+  height: 100%;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(8px, 1.35vh, 13px);
+}
+
+.summaryCard {
+  padding: clamp(16px, 3vh, 27px) clamp(18px, 2.5vw, 36px);
+}
+
+.planCard {
+  flex: 0 0 clamp(180px, 28.5vh, 256px);
+}
+
+.planCard h2 {
+  margin-bottom: clamp(9px, 1.65vh, 16px);
+}
+
+.selectedPlan {
+  height: clamp(74px, 11.8vh, 106px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: clamp(10px, 1vw, 16px);
+  padding: 0 clamp(14px, 1.94vw, 28px);
+  border: 2px solid #e2eaf4;
+  border-radius: 3px;
+}
+
+.selectedPlan strong {
+  font-size: clamp(24px, 2.64vw, 38px);
+  line-height: 1;
+  font-weight: 900;
+}
+
+.selectedPlan span {
+  color: #69717b;
+  font-size: clamp(11px, 1.11vw, 16px);
+  font-weight: 800;
+}
+
+.selectedPlan p {
+  margin: clamp(5px, 1.05vh, 10px) 0 0;
+  color: #868d97;
+  font-size: clamp(10px, 0.98vw, 14px);
+  font-weight: 800;
+}
+
+.planBadge {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  color: #252a34;
+  font-size: clamp(14px, 1.39vw, 20px);
+  font-weight: 900;
+  line-height: 1.05;
+}
+
+.planBadge span {
+  margin-bottom: clamp(4px, 0.89vh, 8px);
+  color: #2784e9;
+  font-size: clamp(8px, 0.76vw, 11px);
+  letter-spacing: 0.04em;
+  font-weight: 900;
+}
+
+.growthBtn {
+  width: 100%;
+  height: clamp(30px, 4.45vh, 40px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(5px, 0.63vw, 9px);
+  margin-top: clamp(7px, 1.35vh, 13px);
+  color: #3790ee;
+  background: #f6f9ff;
+  border: 2px solid #dfe9fa;
+  border-radius: 28px;
+  font-size: clamp(10px, 0.98vw, 14px);
+  font-weight: 900;
+}
+
+.dotIcon {
+  width: clamp(11px, 1.11vw, 16px);
+  height: clamp(11px, 1.11vw, 16px);
+  border: clamp(2px, 0.21vw, 3px) solid #70afea;
+  border-radius: 50%;
+  position: relative;
+}
+
+.dotIcon::after {
+  content: "";
+  width: 4px;
+  height: 4px;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  background: #70afea;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.couponCard {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  padding: clamp(14px, 2.35vh, 22px) clamp(18px, 2.43vw, 35px) clamp(14px, 2.35vh, 22px);
+  overflow: hidden;
+}
+
+.walletRow {
+  height: clamp(42px, 6.75vh, 61px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 0 clamp(10px, 1.11vw, 16px) 0 clamp(12px, 1.74vw, 25px);
+  border: 1px solid #edf0f5;
+}
+
+.walletCopy,
+.couponHead > div {
+  display: flex;
+  align-items: center;
+  gap: clamp(8px, 0.97vw, 14px);
+  min-width: 0;
+}
+
+.walletCopy svg,
+.couponHead svg {
+  flex: 0 0 auto;
+  width: clamp(14px, 1.32vw, 19px);
+  height: clamp(14px, 1.32vw, 19px);
+  color: #62a6ed;
+}
+
+.walletCopy strong,
+.couponHead strong {
+  display: block;
+  color: #3f454f;
+  font-size: clamp(10px, 0.98vw, 14px);
+  font-weight: 900;
+}
+
+.walletCopy span {
+  display: block;
+  margin-top: 2px;
+  color: #8f96a0;
+  font-size: clamp(8px, 0.76vw, 11px);
+  font-weight: 800;
+}
+
+.walletRow button,
+.couponEntry button {
+  width: clamp(58px, 5.35vw, 77px);
+  height: clamp(30px, 4.44vh, 40px);
+  color: #2484e9;
+  background: #ffffff;
+  border: 1px solid #e2e7ee;
+  border-radius: 3px;
+  font-weight: 900;
+}
+
+.couponBox {
+  border: 1px solid #e3e7ed;
+  border-top: 0;
+}
+
+.couponHead {
+  height: clamp(38px, 5.95vh, 54px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 clamp(10px, 1.18vw, 17px) 0 clamp(10px, 1.39vw, 20px);
+  border-bottom: 1px solid #e8ebf1;
+}
+
+.couponEntry {
+  display: grid;
+  grid-template-columns: 1fr clamp(58px, 5.35vw, 77px);
+  gap: clamp(6px, 0.56vw, 8px);
+  padding: clamp(7px, 1.2vh, 11px) clamp(9px, 1.11vw, 16px) clamp(5px, 0.75vh, 7px);
+}
+
+.couponEntry input {
+  min-width: 0;
+  height: clamp(28px, 3.9vh, 35px);
+  padding: 0 clamp(10px, 1.11vw, 16px);
+  color: #5e6570;
+  background: #ffffff;
+  border: 1px solid #e4e8ef;
+  border-radius: 2px;
+  font-size: clamp(9px, 0.9vw, 13px);
+  font-weight: 700;
+}
+
+.couponEntry input::placeholder {
+  color: #8c939d;
+}
+
+.couponRow {
+  height: clamp(30px, 4.35vh, 39px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 0 clamp(9px, 1.11vw, 16px) clamp(4px, 0.75vh, 7px);
+  padding: 0 clamp(10px, 1.11vw, 16px);
+  border: 1px solid #e4e9f0;
+  border-radius: 2px;
+}
+
+.couponRow.active {
+  border: 3px solid #6eb0ee;
+  padding: 0 clamp(8px, 0.97vw, 14px);
+}
+
+.couponRow div {
+  display: flex;
+  align-items: baseline;
+  gap: clamp(5px, 0.69vw, 10px);
+  min-width: 0;
+}
+
+.couponRow strong {
+  color: #303743;
+  font-size: clamp(10px, 0.98vw, 14px);
+  font-weight: 900;
+}
+
+.couponRow span {
+  color: #a2a8b1;
+  font-size: clamp(8px, 0.69vw, 10px);
+  font-weight: 800;
+}
+
+.radio {
+  width: clamp(13px, 1.25vw, 18px);
+  height: clamp(13px, 1.25vw, 18px);
+  flex: 0 0 auto;
+  border: 2px solid #8fc4f2;
+  border-radius: 50%;
+}
+
+.radio.checked {
+  border: clamp(4px, 0.42vw, 6px) solid #2389ed;
+}
+
+.totals {
+  display: grid;
+  gap: clamp(7px, 1.35vh, 13px);
+  margin: auto 0 clamp(10px, 1.85vh, 18px);
+}
+
+.totals div,
+.dueToday {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.totals span,
+.totals strong {
+  font-size: clamp(10px, 0.98vw, 14px);
+  font-weight: 800;
+}
+
+.totals span {
+  color: #838a95;
+}
+
+.totals strong {
+  color: #20242d;
+  font-weight: 900;
+}
+
+.dueToday {
+  margin-bottom: clamp(10px, 1.85vh, 18px);
+}
+
+.dueToday span {
+  color: #303640;
+  font-size: clamp(13px, 1.32vw, 19px);
+  font-weight: 900;
+}
+
+.dueToday strong {
+  color: var(--blue);
+  font-size: clamp(20px, 2.08vw, 30px);
+  line-height: 1;
+  font-weight: 900;
+}
+
+.payBtn {
+  width: 100%;
+  height: clamp(32px, 4.65vh, 44px);
+  border-radius: 3px;
+  font-size: clamp(11px, 1.11vw, 16px);
+  font-weight: 900;
+}
+
+@media (max-width: 920px) {
+  html,
+  body,
+  #root {
+    height: auto;
+    min-height: 100vh;
+    overflow-x: hidden;
+    overflow-y: auto;
+  }
+
+  .topbar {
+    height: auto;
+    min-height: var(--header-h);
+    align-items: stretch;
+    flex-direction: column;
+    padding: 14px;
+  }
+
+  .searchBox,
+  .navActions,
+  .summaryColumn {
+    width: 100%;
+  }
+
+  .navActions {
+    justify-content: flex-end;
+    flex-wrap: wrap;
+  }
+
+  .pageShell {
+    height: auto;
+    min-height: calc(100vh - var(--header-h));
+    padding: 18px 12px;
+    overflow: visible;
+  }
+
+  .checkoutGrid {
+    height: auto;
+    grid-template-columns: 1fr;
+  }
+
+  .detailsPanel,
+  .couponCard {
+    overflow: visible;
+  }
+
+  .summaryColumn {
+    height: auto;
+  }
+}
+
+@media (max-width: 620px) {
+  .fieldGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .selectedPlan {
+    height: auto;
+    min-height: clamp(92px, 18vh, 126px);
+    align-items: flex-start;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .couponRow div {
+    flex-direction: column;
+    gap: 3px;
+  }
+}
